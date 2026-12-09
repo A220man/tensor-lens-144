@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "current_feature": "mcp-oauth-framework",
+  "features": [
+    {
+      "id": "mcp-oauth-framework",
+      "title": "MCP OAuth Sign-in Framework",
+      "status": "done",
+      "acceptance": [
+        "FastAPI backend with /oauth/authorize and /oauth/callback endpoints",
+        "React frontend showing OAuth provider selection card",
+        "State stored in HTTP-only session cookies",
+        "Redirect URI handling for local-first operation"
+      ],
+      "implementation": [
+        "backend/mcp_router.py",
+        "frontend/src/components/OAuthCard.tsx"
+      ],
+      "tests": [
+        "tests/test_oauth.py"
+      ]
+    }
+  ]
+}
