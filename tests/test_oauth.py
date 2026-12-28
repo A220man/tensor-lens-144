@@ -99,8 +99,7 @@ def test_oauth_callback_expired_state():
     resp = client.post("/oauth/callback", data={"code": "test", "state": "expired"})
     assert resp.status_code == 400
     assert "expired" in resp.json()["detail"]
-    del _oauth_state_store["expired"]
-
+    # State already deleted by handler\n
 
 def test_oauth_callback_success_sets_cookies():
     """Test successful OAuth callback sets HTTP-only cookies."""
@@ -119,4 +118,4 @@ def test_oauth_callback_success_sets_cookies():
     # Check HTTP-only cookies were set
     assert "mcp_access_token" in client.cookies
     assert "mcp_user_info" in client.cookies
-    del _oauth_state_store[state]
+    # State already deleted by handler\n

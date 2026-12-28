@@ -95,8 +95,17 @@ async def oauth_callback(request: Request, response: Response):
     # Clean up used state
     del _oauth_state_store[state]
 
-    # Set HTTP-only cookies for tokens
-    response.set_cookie(
+    # Build response with embedded HTTP-only cookies
+    json_response = JSONResponse(
+        {
+            "status": "success",
+            "provider": provider,
+            "expires_in": expires_in,
+            "message": f"Successfully signed in with {provider}",
+            "redirect": "/dashboard",
+        }
+    )
+    json_response.set_cookie(
         key="mcp_access_token",
         value=access_token,
         httponly=True,
@@ -105,8 +114,7 @@ async def oauth_callback(request: Request, response: Response):
         max_age=expires_in,
         path="/",
     )
-
-    response.set_cookie(
+    json_response.set_cookie(
         key="mcp_user_info",
         value=json.dumps(
             {
@@ -121,16 +129,7 @@ async def oauth_callback(request: Request, response: Response):
         max_age=expires_in,
         path="/",
     )
-
-    return JSONResponse(
-        {
-            "status": "success",
-            "provider": provider,
-            "expires_in": expires_in,
-            "message": f"Successfully signed in with {provider}",
-            "redirect": "/dashboard",
-        }
-    )
+    return json_response
 
 
 async def _exchange_code_for_tokens(
